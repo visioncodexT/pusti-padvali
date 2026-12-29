@@ -1,180 +1,113 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PlayCircle, CalendarCheck, Music } from 'lucide-react';
+import { Award, MapPin, Music, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
-const ABOUT_HIGHLIGHTS = [
-  {
-    stat: '8th Gen',
-    label: 'Family Musical Heritage',
-  },
-  {
-    stat: 'B-Grade',
-    label: 'Akashvani (All India Radio)',
-  },
-  {
-    stat: 'India & USA',
-    label: 'Kankroli Roots, Phoenix Based',
-  },
-  {
-    stat: 'YouTube',
-    label: 'Global Devotional Reach',
-  },
-];
-
 export function AboutPage() {
-  const [imgSrc, setImgSrc] = useState(siteConfig.aboutImage);
-  const [imgFailed, setImgFailed] = useState(false);
-
-  const handleImageError = () => {
-    if (imgSrc !== siteConfig.heroImage) {
-      setImgSrc(siteConfig.heroImage);
-    } else {
-      setImgFailed(true);
-    }
-  };
-
   return (
-    <div className="w-full">
-      {/* Page Header / Banner */}
-      <section className="bg-sandalwood/70 border-b border-gold/25 py-14 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-gold font-semibold">
-            OUR SACRED LINEAGE
-          </p>
-          <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-maroon leading-tight">
-            About {siteConfig.artistName}
-          </h1>
-          <div className="w-16 h-[1px] bg-gold/60 mx-auto my-3" aria-hidden="true" />
-          <p className="mt-3 text-base sm:text-lg text-charcoal/85 max-w-2xl mx-auto leading-relaxed">
-            {siteConfig.title} &bull; {siteConfig.credentials}
-          </p>
+    <div className="bg-parchment">
+      {/* Page Header */}
+      <section className="bg-sandalwood/70 border-b border-gold/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs uppercase tracking-widest text-saffron font-semibold">
+              Artist Biography
+            </p>
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-maroon">
+              About {siteConfig.artistName}
+            </h1>
+            <p className="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+              {siteConfig.designation} • {siteConfig.achievement}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Story & Visual Section */}
-      <section className="bg-parchment py-14 sm:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left: Refined Arch / Rounded Photo Frame */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-sm rounded-t-[10rem] rounded-b-2xl border-2 border-gold/45 bg-sandalwood/60 p-3 shadow-sm">
-                <div className="overflow-hidden rounded-t-[9.25rem] rounded-b-xl aspect-[4/5] bg-sandalwood flex items-center justify-center">
-                  {!imgFailed ? (
-                    <img
-                      src={imgSrc}
-                      alt={`${siteConfig.artistName} — ${siteConfig.title}`}
-                      onError={handleImageError}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center text-center p-6 text-maroon/80">
-                      <Music className="w-10 h-10 text-gold mb-3" aria-hidden="true" />
-                      <p className="font-serif text-xl font-semibold text-maroon">
-                        {siteConfig.artistName}
-                      </p>
-                      <p className="text-xs uppercase tracking-[0.16em] text-gold mt-1">
-                        {siteConfig.heritageLocation}
-                      </p>
-                    </div>
-                  )}
+      {/* Main Bio & Portrait */}
+      <section className="border-b border-gold/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/5] max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-gold/40 bg-sandalwood">
+                <img
+                  src={siteConfig.aboutImage}
+                  alt={`${siteConfig.artistName} performing Haveli Sangeet`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-6 text-charcoal/85 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-3">
+                <h2 className="font-serif text-2xl font-semibold text-maroon">
+                  A Living Voice of Kankroli’s Eight-Generation Parampara
+                </h2>
+                <p>
+                  Malhar Gandharva is an eighth-generation exponent of Haveli Sangeet, the
+                  sacred temple-courtyard musical tradition of the Pushtimarg Sampradaya. Born
+                  into a revered family of kirtankars in Kankroli, Rajasthan, his musical
+                  upbringing was shaped by daily seva, Ashtachhap padavali, and the disciplined
+                  raag-taal grammar passed down through generations.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <h2 className="font-serif text-2xl font-semibold text-maroon">
+                  Family Musical Background
+                </h2>
+                <p>
+                  Malhar Gandharva received his foundational guidance within his family lineage,
+                  honoring the legacy of his grandfather{' '}
+                  <strong className="text-maroon">Dwarkadash Gandharva</strong>, his father{' '}
+                  <strong className="text-maroon">Sharad Gandharva</strong>, and his uncle{' '}
+                  <strong className="text-maroon">Bhagwatiprasad Gandharva</strong> in
+                  Kankroli, Rajasthan. Their devotion to authentic Pushtimargiya kirtan
+                  continues to guide his vocal rendering and stage presence.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-2">
+                  <div className="flex items-center gap-2 text-maroon font-serif font-semibold">
+                    <Award className="w-4 h-4 text-saffron shrink-0" aria-hidden="true" />
+                    <span>Akashvani Recognition</span>
+                  </div>
+                  <p className="text-sm text-charcoal/80">
+                    Recognized as a <strong className="text-maroon">B-Grade Artist</strong>{' '}
+                    by Akashvani (All India Radio), bringing traditional Haveli Sangeet to
+                    national broadcast audiences.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-2">
+                  <div className="flex items-center gap-2 text-maroon font-serif font-semibold">
+                    <MapPin className="w-4 h-4 text-saffron shrink-0" aria-hidden="true" />
+                    <span>Kankroli to Phoenix, Arizona</span>
+                  </div>
+                  <p className="text-sm text-charcoal/80">
+                    Currently based in <strong className="text-maroon">Phoenix, Arizona, USA</strong>,
+                    presenting Haveli Sangeet baithaks, Bhajan evenings, and temple kirtan
+                    programs across the United States and India.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            {/* Right: Authentic Narrative */}
-            <div className="lg:col-span-7 space-y-5 text-charcoal/90 text-base sm:text-[17px] leading-relaxed">
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-maroon">
-                Eight Generations of Devotional Haveli Sangeet
-              </h2>
-              <p>
-                Born into an unbroken musical lineage in{' '}
-                <strong className="font-semibold text-maroon">
-                  Kankroli, Rajasthan
-                </strong>
-                , {siteConfig.artistName} carries forward the sacred Pushtimargiya
-                Haveli Sangeet tradition passed down through{' '}
-                <strong className="font-semibold text-maroon">
-                  8 generations
-                </strong>{' '}
-                of dedicated kirtankars. Rooted in the classical dhrupad-dhamar ang
-                and Ashtachhap padavali, his singing reflects the timeless seva
-                bhava of temple-courtyard worship.
-              </p>
-              <p>
-                His artistry and mastery of classical ragas and traditional taals
-                earned him recognition as a{' '}
-                <strong className="font-semibold text-maroon">
-                  B-Grade Artist – Akashvani (All India Radio)
-                </strong>
-                , bringing the devotional repertoire of Kankroli to listeners
-                across India.
-              </p>
-              <p>
-                Now based in{' '}
-                <strong className="font-semibold text-maroon">
-                  Phoenix, Arizona, USA
-                </strong>
-                , {siteConfig.artistName} continues his mission of sharing
-                authentic Kirtan and Haveli Sangeet with temples, devotees, and
-                cultural stages worldwide—bridging sacred Indian heritage with
-                communities across North America and India.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Highlights Strip */}
-      <section className="bg-sandalwood/80 border-y border-gold/25 py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {ABOUT_HIGHLIGHTS.map((item) => (
-              <div
-                key={item.stat}
-                className="border border-gold/30 bg-parchment rounded-xl p-6 text-center"
-              >
-                <p className="font-serif text-2xl sm:text-3xl font-semibold text-maroon">
-                  {item.stat}
-                </p>
-                <div className="w-8 h-[1px] bg-gold/60 mx-auto my-2.5" aria-hidden="true" />
-                <p className="text-sm text-charcoal/85 font-medium">
-                  {item.label}
-                </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  to="/heritage"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-saffron text-white text-sm font-medium hover:opacity-95 transition-opacity"
+                >
+                  <span>Explore Family Heritage</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/videos"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/45 bg-sandalwood/70 text-maroon text-sm font-medium hover:bg-sandalwood transition-colors"
+                >
+                  <Music className="w-4 h-4" aria-hidden="true" />
+                  <span>Watch Performances</span>
+                </Link>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="bg-parchment py-14 sm:py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-maroon">
-            Experience the Sacred Tradition
-          </h2>
-          <p className="mt-3 text-base text-charcoal/80 max-w-xl mx-auto leading-relaxed">
-            Listen to recorded padavali and kirtan renditions on YouTube, or
-            reach out to invite {siteConfig.artistName} for your upcoming temple
-            utsav or devotional gathering.
-          </p>
-          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={siteConfig.social.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-saffron text-white font-medium text-sm sm:text-base hover:opacity-95 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <PlayCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span>Listen on YouTube</span>
-            </a>
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl border border-maroon/30 bg-sandalwood/70 text-maroon font-medium text-sm sm:text-base hover:bg-sandalwood transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <CalendarCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span>Book a Program</span>
-            </Link>
+            </div>
           </div>
         </div>
       </section>

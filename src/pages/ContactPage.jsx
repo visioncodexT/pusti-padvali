@@ -1,308 +1,267 @@
 import { useState } from 'react';
 import {
-  MessageCircle,
-  PlayCircle,
+  CheckCircle2,
+  Mail,
   MapPin,
-  Sparkles,
+  MessageCircle,
   Send,
+  PlayCircle,
 } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, buildWhatsappUrl } from '../data/siteConfig';
 
-const EVENT_TYPES = [
-  'Temple Utsav',
-  'Haveli Sangeet Concert',
-  'Private Devotional Gathering',
-  'Workshop',
-  'Other',
-];
+const initialForm = {
+  fullName: '',
+  mobile: '',
+  email: '',
+  country: '',
+  eventType: 'Haveli Sangeet Program',
+  eventDate: '',
+  eventLocation: '',
+  message: '',
+};
 
 export function ContactPage() {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    contactInfo: '',
-    location: 'USA',
-    eventType: 'Temple Utsav',
-    preferredDate: '',
-    message: '',
-  });
+  const [form, setForm] = useState(initialForm);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const lines = [
-      `Jai Shri Krishna! Program Enquiry for ${siteConfig.artistName} (${siteConfig.siteName})`,
+    const formatted = [
+      'Namaste, I am contacting you through the Pusti Padvali website.',
       '',
-      `Name: ${formData.fullName}`,
-      `Email / Phone: ${formData.contactInfo}`,
-      `Location: ${formData.location}`,
-      `Event Type: ${formData.eventType}`,
-      formData.preferredDate
-        ? `Preferred Date: ${formData.preferredDate}`
-        : null,
-      formData.message ? `Message: ${formData.message}` : null,
-    ].filter(Boolean);
+      `Full Name: ${form.fullName}`,
+      `Mobile Number: ${form.mobile}`,
+      form.email ? `Email Address: ${form.email}` : null,
+      form.country ? `Country: ${form.country}` : null,
+      `Event Type: ${form.eventType}`,
+      form.eventDate ? `Event Date: ${form.eventDate}` : null,
+      form.eventLocation ? `Event Location: ${form.eventLocation}` : null,
+      form.message ? `Message: ${form.message}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    const encodedText = encodeURIComponent(lines.join('\n'));
-    const whatsappLink = `${siteConfig.contact.whatsappUrl}?text=${encodedText}`;
-    window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsappUrl(formatted), '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
   };
 
   return (
-    <div className="w-full">
-      {/* Page Header / Banner */}
-      <section className="bg-sandalwood/70 border-b border-gold/25 py-14 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-gold font-semibold">
-            CONNECT &amp; BOOKINGS
+    <div className="bg-parchment">
+      {/* Header */}
+      <section className="bg-sandalwood/70 border-b border-gold/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-3">
+          <p className="text-xs uppercase tracking-widest text-saffron font-semibold">
+            Program Enquiries
           </p>
-          <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-maroon leading-tight">
-            Contact &amp; Program Enquiries
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-maroon">
+            Contact & Booking
           </h1>
-          <div className="w-16 h-[1px] bg-gold/60 mx-auto my-3" aria-hidden="true" />
-          <p className="mt-3 text-base sm:text-lg text-charcoal/85 max-w-2xl mx-auto leading-relaxed">
-            Temples, devotees, and event organizers across{' '}
-            <strong className="font-semibold text-maroon">India &amp; USA</strong>{' '}
-            are warmly invited to reach out directly for utsavs, concerts, and
-            devotional gatherings.
+          <p className="text-base text-charcoal/85 max-w-3xl leading-relaxed">
+            Reach out for Haveli Sangeet baithaks, Bhajan evenings, Kirtan programs, and
+            temple utsavs in India & the United States.
           </p>
         </div>
       </section>
 
-      {/* Main Contact Layout */}
-      <section className="bg-parchment py-14 sm:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Column: Direct Info Cards */}
+      {/* Contact Info + Form */}
+      <section className="border-b border-gold/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Info Cards */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-sandalwood/60 border border-gold/30 rounded-xl p-5">
-                <div className="flex items-start gap-3.5">
-                  <MessageCircle
-                    className="w-5 h-5 text-whatsapp shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
-                      WhatsApp Booking
-                    </p>
-                    <a
-                      href={siteConfig.contact.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-block font-serif text-lg font-semibold text-maroon hover:text-saffron transition-colors break-words"
-                    >
-                      {siteConfig.contact.whatsappNumber}
-                    </a>
-                  </div>
+              <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-2">
+                <div className="flex items-center gap-2.5 text-maroon font-serif font-semibold">
+                  <MessageCircle className="w-5 h-5 text-whatsapp shrink-0" aria-hidden="true" />
+                  <span>WhatsApp Booking</span>
                 </div>
+                <p className="text-sm text-charcoal/80">
+                  {siteConfig.whatsappNumber}
+                </p>
+                <a
+                  href={buildWhatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-whatsapp hover:underline"
+                >
+                  <span>Chat on WhatsApp</span>
+                </a>
               </div>
 
-              <div className="bg-sandalwood/60 border border-gold/30 rounded-xl p-5">
-                <div className="flex items-start gap-3.5">
-                  <PlayCircle
-                    className="w-5 h-5 text-saffron shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
-                      YouTube Channel
-                    </p>
-                    <a
-                      href={siteConfig.social.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-block font-serif text-base sm:text-lg font-semibold text-maroon hover:text-saffron transition-colors break-words"
-                    >
-                      {siteConfig.social.youtubeChannelName}
-                    </a>
-                  </div>
+              <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-2">
+                <div className="flex items-center gap-2.5 text-maroon font-serif font-semibold">
+                  <PlayCircle className="w-5 h-5 text-saffron shrink-0" aria-hidden="true" />
+                  <span>Official YouTube Channel</span>
                 </div>
+                <p className="text-sm text-charcoal/80">{siteConfig.youtubeChannelName}</p>
+                <a
+                  href={siteConfig.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-saffron hover:underline"
+                >
+                  <span>Visit Channel</span>
+                </a>
               </div>
 
-              <div className="bg-sandalwood/60 border border-gold/30 rounded-xl p-5">
-                <div className="flex items-start gap-3.5">
-                  <MapPin
-                    className="w-5 h-5 text-maroon shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0 space-y-2">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
-                        Heritage Location
-                      </p>
-                      <p className="mt-0.5 text-sm sm:text-base font-medium text-charcoal">
-                        {siteConfig.heritageLocation}
-                      </p>
-                    </div>
-                    <div className="pt-2 border-t border-gold/20">
-                      <p className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
-                        Current Base
-                      </p>
-                      <p className="mt-0.5 text-sm sm:text-base font-medium text-charcoal">
-                        {siteConfig.currentLocation}
-                      </p>
-                    </div>
-                  </div>
+              <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-2">
+                <div className="flex items-center gap-2.5 text-maroon font-serif font-semibold">
+                  <MapPin className="w-5 h-5 text-saffron shrink-0" aria-hidden="true" />
+                  <span>Locations</span>
                 </div>
+                <p className="text-sm text-charcoal/80">
+                  <strong className="text-maroon">Heritage:</strong> {siteConfig.heritageLocation}
+                </p>
+                <p className="text-sm text-charcoal/80">
+                  <strong className="text-maroon">Current Base:</strong> {siteConfig.currentLocation}
+                </p>
               </div>
 
-              <div className="bg-sandalwood/60 border border-gold/30 rounded-xl p-5">
-                <div className="flex items-start gap-3.5">
-                  <Sparkles
-                    className="w-5 h-5 text-gold shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
-                      Available For
-                    </p>
-                    <p className="mt-1 text-sm sm:text-base text-charcoal/90 leading-relaxed">
-                      Temple Utsavs, Haveli Sangeet Concerts, Devotional
-                      Gatherings &amp; Cultural Events
-                    </p>
-                  </div>
+              <div className="rounded-2xl bg-sandalwood/70 border border-gold/25 p-5 space-y-1.5">
+                <div className="flex items-center gap-2.5 text-maroon font-serif font-semibold">
+                  <Mail className="w-5 h-5 text-saffron shrink-0" aria-hidden="true" />
+                  <span>Email</span>
                 </div>
+                <p className="text-sm text-charcoal/80">
+                  {siteConfig.email ? siteConfig.email : 'Available on request'}
+                </p>
               </div>
             </div>
 
-            {/* Right Column: WhatsApp Enquiry Form */}
-            <div className="lg:col-span-7 bg-sandalwood/50 border border-gold/30 rounded-2xl p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-maroon">
-                Send a Program Enquiry
-              </h2>
-              <p className="mt-1.5 text-sm text-charcoal/80">
-                Fill in your event details below to open a pre-filled WhatsApp
-                message directly with {siteConfig.artistName}.
-              </p>
+            {/* Enquiry Form */}
+            <div className="lg:col-span-7">
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-3xl bg-sandalwood/60 border border-gold/30 p-6 sm:p-8 space-y-5"
+              >
+                <h2 className="font-serif text-2xl font-semibold text-maroon">
+                  Program Enquiry Form
+                </h2>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                {submitted && (
+                  <div className="rounded-xl bg-whatsapp/10 border border-whatsapp/30 p-4 flex items-start gap-3 text-sm text-charcoal">
+                    <CheckCircle2 className="w-5 h-5 text-whatsapp shrink-0 mt-0.5" aria-hidden="true" />
+                    <p>
+                      Thank you. Your enquiry details have been prepared in WhatsApp. If
+                      WhatsApp did not open automatically, please use the WhatsApp link on
+                      this page.
+                    </p>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="fullName"
-                      className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                    >
-                      Full Name *
-                    </label>
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Full Name *</span>
                     <input
-                      id="fullName"
-                      name="fullName"
                       type="text"
+                      name="fullName"
                       required
-                      value={formData.fullName}
+                      value={form.fullName}
                       onChange={handleChange}
                       placeholder="Your full name"
-                      className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron"
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label
-                      htmlFor="contactInfo"
-                      className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                    >
-                      Email / Phone *
-                    </label>
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Mobile Number *</span>
                     <input
-                      id="contactInfo"
-                      name="contactInfo"
-                      type="text"
+                      type="tel"
+                      name="mobile"
                       required
-                      value={formData.contactInfo}
+                      value={form.mobile}
                       onChange={handleChange}
-                      placeholder="Email or phone number"
-                      className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron"
+                      placeholder="+1 / +91 ..."
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                     />
-                  </div>
-                </div>
+                  </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="location"
-                      className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                    >
-                      City &amp; Country *
-                    </label>
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Email Address</span>
                     <input
-                      id="location"
-                      name="location"
-                      type="text"
-                      required
-                      value={formData.location}
+                      type="email"
+                      name="email"
+                      value={form.email}
                       onChange={handleChange}
-                      placeholder="e.g., Phoenix, USA or Mumbai, India"
-                      className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron"
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label
-                      htmlFor="eventType"
-                      className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                    >
-                      Event Type *
-                    </label>
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Country</span>
+                    <input
+                      type="text"
+                      name="country"
+                      value={form.country}
+                      onChange={handleChange}
+                      placeholder="India / USA / Other"
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Event Type</span>
                     <select
-                      id="eventType"
                       name="eventType"
-                      value={formData.eventType}
+                      value={form.eventType}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron"
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                     >
-                      {EVENT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
+                      {siteConfig.eventCategories.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
                         </option>
                       ))}
                     </select>
-                  </div>
+                  </label>
+
+                  <label className="block space-y-1.5 text-sm">
+                    <span className="font-medium text-maroon">Event Date</span>
+                    <input
+                      type="date"
+                      name="eventDate"
+                      value={form.eventDate}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
+                    />
+                  </label>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="preferredDate"
-                    className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                  >
-                    Preferred Date (Optional)
-                  </label>
+                <label className="block space-y-1.5 text-sm">
+                  <span className="font-medium text-maroon">Event Location</span>
                   <input
-                    id="preferredDate"
-                    name="preferredDate"
-                    type="date"
-                    value={formData.preferredDate}
+                    type="text"
+                    name="eventLocation"
+                    value={form.eventLocation}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron"
+                    placeholder="City, Temple, or Venue"
+                    className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                   />
-                </div>
+                </label>
 
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs uppercase tracking-[0.14em] text-maroon font-semibold mb-1.5"
-                  >
-                    Message
-                  </label>
+                <label className="block space-y-1.5 text-sm">
+                  <span className="font-medium text-maroon">Message</span>
                   <textarea
-                    id="message"
                     name="message"
                     rows={4}
-                    value={formData.message}
+                    value={form.message}
                     onChange={handleChange}
-                    placeholder="Share venue details, occasion, or any specific requirements..."
-                    className="w-full rounded-xl border border-gold/40 bg-parchment px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron resize-y"
+                    placeholder="Share details about your program, utsav, or satsang..."
+                    className="w-full rounded-xl border border-gold/35 bg-parchment px-3.5 py-2.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron"
                   />
-                </div>
+                </label>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp text-white font-medium text-sm sm:text-base px-6 py-3 min-h-[48px] hover:opacity-95 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-whatsapp text-white text-sm font-medium hover:opacity-95 transition-opacity"
                 >
-                  <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Send Enquiry via WhatsApp</span>
                 </button>
               </form>
